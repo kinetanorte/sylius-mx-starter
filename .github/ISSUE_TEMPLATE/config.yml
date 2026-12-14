@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Security Issue
+      url: https://github.com/kinetanorte/commerce-starter/security/policy
+      about: If you think that you have found a security issue, do not open a public issue. See SECURITY.md instead.
+    - name: Support Question
+      url: https://github.com/kinetanorte/commerce-starter/discussions
+      about: Questions about using the starter go to GitHub Discussions.

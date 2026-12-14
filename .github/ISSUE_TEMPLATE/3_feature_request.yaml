@@ -1,0 +1,16 @@
+name: Feature Request
+description: Suggest a feature for the starter.
+labels: ["enhancement"]
+body:
+    - type: textarea
+      id: description
+      attributes:
+        label: Description
+        description: A clear and concise description of the feature.
+      validations:
+        required: true
+    - type: textarea
+      id: motivation
+      attributes:
+        label: Motivation
+        description: Why is this needed? Which business problem does it solve?
