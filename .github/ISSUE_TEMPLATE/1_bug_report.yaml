@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug in the starter.
+labels: ["bug"]
+body:
+    - type: input
+      id: affected-version
+      attributes:
+        label: Version
+        placeholder: x.y.z
+      validations:
+        required: true
+    - type: textarea
+      id: description
+      attributes:
+        label: Description
+        description: A clear and concise description of the problem.
+      validations:
+        required: true
+    - type: textarea
+      id: reproduction
+      attributes:
+        label: How to reproduce
+        description: Steps, code, or configuration to reproduce the issue.
+      validations:
+        required: true
+    - type: textarea
+      id: context
+      attributes:
+        label: Additional context
+        description: Logs, screenshots, or environment details.

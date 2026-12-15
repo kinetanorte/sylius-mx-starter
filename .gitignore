@@ -63,3 +63,17 @@ phpstan.neon
 
 /composer.lock
 /yarn.lock
+
+# Local agent skills - installed per developer, never committed
+/.agents/
+/skills-lock.json
+/.claude/skills/
+/.claude/commands/
+/.cursor/
+/.windsurf/
+/.opencode/skills/
+
+# Local extension workspace - each entry is an independent git repository
+/extensions/*
+!/extensions/.gitkeep
+!/extensions/README.md

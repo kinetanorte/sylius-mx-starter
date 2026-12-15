@@ -1,109 +1,101 @@
 <p align="center">
-    <a href="https://sylius.com" target="_blank">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://media.sylius.com/sylius-logo-800-dark.png">
-          <source media="(prefers-color-scheme: light)" srcset="https://media.sylius.com/sylius-logo-800.png">
-          <img alt="Sylius Logo." src="https://media.sylius.com/sylius-logo-800.png">
-        </picture>
+    <a href="https://kinetanorte.com">
+        <img src="docs/assets/kineta-logotype.png" alt="Kineta Norte" width="200">
     </a>
 </p>
 
-<h1 align="center">Sylius Standard Edition</h1>
+<h1 align="center">Sylius Mx Starter</h1>
 
-<p align="center">This is Sylius Standard Edition repository for starting new projects.</p>
+<p align="center">
+    A reusable, MIT-licensed Sylius 2.2 LTS starter for Mexican B2C/B2B commerce, built and maintained by
+    <a href="https://kinetanorte.com">Kineta Norte</a> in Monterrey, Nuevo León.
+</p>
 
 ## About
 
-Sylius is the first decoupled eCommerce framework based on [**Symfony**](http://symfony.com) and [**Doctrine**](http://doctrine-project.org). 
-The highest quality of code, strong testing culture, built-in Agile (BDD) workflow and exceptional flexibility make it the best solution for application tailored to your business requirements. 
-Enjoy being an eCommerce Developer again!
+**Sylius Mx Starter** is a starting point for Mexican B2C/B2B ecommerce projects, based on Sylius 2.2 LTS and Symfony 7.4 LTS. It ships with Mexican defaults (es-MX, MXN, Mexico City timezone, Mexican addresses, IVA) and is designed to be configured from the Sylius admin panel: store identity, channels, payments, shipping, tax, content, and a daisyUI theme.
 
-Powerful REST API allows for easy integrations and creating unique customer experience on any device.
+It is a Symfony/Sylius project skeleton. Reusable capabilities live in extensions, each in its own Composer package, so one starter serves every deployment profile.
 
-We're using full-stack Behavior-Driven-Development, with [Behat](http://behat.org)
+The backend is a single monolith with a deterministic, non-agentic commerce core. AI agents, when used, are external API clients.
 
 ## Documentation
 
-Documentation is available at [docs.sylius.com](http://docs.sylius.com).
+- [ROADMAP.md](ROADMAP.md) - features, milestones, and definition of done.
+- [AGENTS.md](AGENTS.md) - architecture, commands, and gotchas for developers and AI agents.
+- [docs/BRANCHING.md](docs/BRANCHING.md) - `main`, the pristine `2.2`/`2.3` mirrors, and the sync workflow.
+- [CONTRIBUTING.md](CONTRIBUTING.md) - how to contribute.
+- [CHANGELOG.md](CHANGELOG.md) - notable changes.
+- [Sylius documentation](https://docs.sylius.com) - the underlying platform.
+- [Symfony documentation](https://symfony.com/doc) - the underlying framework.
+
+## Requirements
+
+- Docker and Docker Compose (recommended), or
+- PHP 8.3+, Composer, Node.js 20+ (Docker uses Node 22), Yarn, and MySQL 8.4.
 
 ## Installation
 
-### Traditional
-```bash
-$ wget http://getcomposer.org/composer.phar
-$ php composer.phar create-project sylius/sylius-standard project
-$ cd project
-$ yarn install
-$ yarn build
-$ php bin/console sylius:install
-$ symfony serve
-$ open http://localhost:8000/
-```
-
-For more detailed instruction about traditional way of running Sylius please visit [installation chapter in our docs](https://docs.sylius.com/the-book/sylius-ce-installation).
-
 ### Docker
 
-You can run Sylius and all associated infrastructure dependencies (PHP, Nginx, MySQL, Node) on your machine using only Docker containers. Make sure you have installed [Docker](https://docs.docker.com/get-docker/) on your local machine.
-
-**Option 1: Get the latest release**
-```bash
-LATEST=$(curl -s https://api.github.com/repos/Sylius/Sylius-Standard/releases/latest | grep '"tag_name"' | cut -d'"' -f4)
-curl -L -o sylius-latest.zip https://github.com/Sylius/Sylius-Standard/archive/refs/tags/$LATEST.zip
-unzip sylius-latest.zip
-cd Sylius-Standard-*
-```
-
-**Option 2: List available versions**
-```bash
-curl -s https://api.github.com/repos/Sylius/Sylius-Standard/releases | grep '"tag_name"' | cut -d'"' -f4 | head -10
-```
-
-**Option 3: Get a specific version**
-```bash
-VERSION="v2.x.x"  # Replace with desired version
-curl -L -o sylius-$VERSION.zip https://github.com/Sylius/Sylius-Standard/archive/refs/tags/$VERSION.zip
-unzip sylius-$VERSION.zip
-cd Sylius-Standard-*
-```
-
-**Initialize the project (required for all options):**
 ```bash
 make init
 ```
 
-For more detailed instruction about Docker way of running Sylius please visit [Docker installation chapter in our docs](https://docs.sylius.com/getting-started-with-sylius/sylius-ce-installation-with-docker).
+The storefront is then available at `http://127.0.0.1`, Mailhog at `http://127.0.0.1:8025`, and MySQL at `127.0.0.1:3306`.
+
+Useful targets: `make up`, `make down`, `make php-shell`, `make node-watch`, `make clean`.
+
+### Traditional
+
+```bash
+composer install
+yarn install
+yarn build
+bin/console sylius:install
+symfony serve
+```
+
+Then open `http://localhost:8000/`.
+
+## Testing
+
+```bash
+vendor/bin/phpunit
+vendor/bin/behat
+```
+
+Behat configuration is YAML: copy `behat.yml.dist` to `behat.yml` before running it. UI and JavaScript scenarios need Chrome/Chromedriver or Panther. See [AGENTS.md](AGENTS.md) for focused runs and the `test_cached` environment.
 
 ## Troubleshooting
 
-If something goes wrong, errors & exceptions are logged at the application level:
+Errors and exceptions are logged by the application:
 
 ```bash
-$ tail -f var/log/prod.log
-$ tail -f var/log/dev.log
+tail -f var/log/prod.log
+tail -f var/log/dev.log
 ```
 
 ## Contributing
 
-Would like to help us and build the most developer-friendly eCommerce framework? Start from reading our [Contribution Guide](https://docs.sylius.com/en/latest/contributing/)!
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. For anything larger than a bug fix, open an issue first. All pull requests target `main`, never the `2.2` or `2.3` mirrors.
 
-## Stay Updated
+## Maintained by Kineta Norte
 
-If you want to keep up with the updates, [follow the official Sylius account on Twitter](http://twitter.com/Sylius) and [like us on Facebook](https://www.facebook.com/SyliusEcommerce/).
+Sylius Mx Starter is maintained by [Kineta Norte](https://kinetanorte.com), a software studio in Monterrey, Nuevo León, México. We build custom software and web systems - commerce, B2B portals, integrations, SEO/AEO, and AI agents - for businesses in Mexico.
 
-## Bug Tracking
+For custom deployments, contact [hola@kinetanorte.com](mailto:hola@kinetanorte.com). AI agents are a Kineta Norte service, not a feature of this starter; the commerce backend stays deterministic.
 
-If you want to report a bug or suggest an idea, please use [GitHub issues](https://github.com/Sylius/Sylius/issues).
+## Support
 
-## Community Support
+See [SUPPORT.md](SUPPORT.md) for help channels. Security issues go through [SECURITY.md](SECURITY.md), never the public issue tracker.
 
-Get Sylius support on [Slack](https://sylius.com/slack), [Forum](https://forum.sylius.com/) or [Stack Overflow](https://stackoverflow.com/questions/tagged/sylius).
+## License
 
-## MIT License
+Released under the [MIT License](LICENSE).
 
-Sylius is completely free and released under the [MIT License](https://github.com/Sylius/Sylius/blob/master/LICENSE).
+Sylius is a trademark of Sylius Sp. z o.o. This project is not affiliated with or endorsed by Sylius. See [LICENSE_OF_TRADEMARK_AND_LOGO](LICENSE_OF_TRADEMARK_AND_LOGO).
 
-## Authors
+## Contact
 
-Sylius was originally created by [Paweł Jędrzejewski](http://pjedrzejewski.com).
-See the list of [contributors from our awesome community](https://github.com/Sylius/Sylius/contributors).
+Kineta Norte · Monterrey, Nuevo León, México · [hola@kinetanorte.com](mailto:hola@kinetanorte.com) · [WhatsApp +52 811 725 4704](https://wa.me/528117254704)
