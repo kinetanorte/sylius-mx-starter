@@ -46,6 +46,8 @@ The storefront is then available at `http://127.0.0.1`, Mailhog at `http://127.0
 
 Useful targets: `make up`, `make down`, `make php-shell`, `make node-watch`, `make clean`.
 
+`make init` loads the `mexican` fixture suite: es-MX, MXN, Mexico with all 32 states, a Mexico zone, and IVA. The upstream demo data is still available with `bin/console sylius:fixtures:load default`.
+
 ### Traditional
 
 ```bash
