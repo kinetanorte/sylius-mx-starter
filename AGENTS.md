@@ -112,3 +112,7 @@ A reusable, MIT-licensed Sylius starter for Mexican B2C/B2B commerce. Still earl
 Released under the [MIT License](LICENSE).
 
 Sylius is a trademark of Sylius Sp. z o.o. This project is not affiliated with or endorsed by Sylius. See [LICENSE_OF_TRADEMARK_AND_LOGO](LICENSE_OF_TRADEMARK_AND_LOGO) for the upstream trademark and logo terms.
+
+## Agent skills
+
+Agent skills are local. Install them with `npx skills`, keep them out of git, and do not commit them. See `.gitignore`.
