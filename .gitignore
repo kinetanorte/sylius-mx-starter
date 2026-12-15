@@ -73,3 +73,8 @@ phpstan.neon
 /.cursor/
 /.windsurf/
 /.opencode/skills/
+
+# Local extension workspace - each entry is an independent git repository
+/extensions/*
+!/extensions/.gitkeep
+!/extensions/README.md
