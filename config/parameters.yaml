@@ -1,2 +1,3 @@
 parameters:
-    locale: en_US
+    locale: es_MX
+    sylius_installer_currency: MXN
