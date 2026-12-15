@@ -92,9 +92,6 @@ sylius_fixtures:
                             other:
                                 code: 'other'
                                 name: 'Other'
-                            iva:
-                                code: 'iva'
-                                name: 'IVA'
 
                 tax_rate:
                     options:
@@ -105,12 +102,16 @@ sylius_fixtures:
                                 zone: 'MEXICO'
                                 category: 'clothing'
                                 amount: 0.16
+                                included_in_price: false
+                                calculator: 'default'
                             standard_iva:
                                 code: 'standard_iva_16'
                                 name: 'IVA 16%'
                                 zone: 'MEXICO'
                                 category: 'other'
                                 amount: 0.16
+                                included_in_price: false
+                                calculator: 'default'
 
                 payment_method:
                     options:
@@ -118,14 +119,15 @@ sylius_fixtures:
                             cash_on_delivery:
                                 code: 'cash_on_delivery'
                                 name: 'Pago contra entrega'
+                                enabled: true
                                 channels:
                                     - 'MEXICAN_WEB'
                             bank_transfer:
                                 code: 'bank_transfer'
                                 name: 'Transferencia bancaria'
+                                enabled: true
                                 channels:
                                     - 'MEXICAN_WEB'
-                                enabled: true
 
                 shipping_method:
                     options:
@@ -134,18 +136,41 @@ sylius_fixtures:
                                 code: 'ups'
                                 name: 'UPS'
                                 enabled: true
+                                zone: 'MEXICO'
                                 channels:
                                     - 'MEXICAN_WEB'
+                                # Placeholder rate until the business provides real shipping rates.
+                                calculator:
+                                    type: flat_rate
+                                    configuration:
+                                        MEXICAN_WEB:
+                                            amount: 19900
                             dhl_express:
                                 code: 'dhl_express'
                                 name: 'DHL Express'
+                                enabled: true
+                                zone: 'MEXICO'
                                 channels:
                                     - 'MEXICAN_WEB'
+                                # Placeholder rate until the business provides real shipping rates.
+                                calculator:
+                                    type: flat_rate
+                                    configuration:
+                                        MEXICAN_WEB:
+                                            amount: 19900
                             fedex:
                                 code: 'fedex'
                                 name: 'FedEx'
+                                enabled: true
+                                zone: 'MEXICO'
                                 channels:
                                     - 'MEXICAN_WEB'
+                                # Placeholder rate until the business provides real shipping rates.
+                                calculator:
+                                    type: flat_rate
+                                    configuration:
+                                        MEXICAN_WEB:
+                                            amount: 19900
 
                 customer_group:
                     options:
