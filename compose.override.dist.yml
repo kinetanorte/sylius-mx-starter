@@ -38,6 +38,13 @@ services:
 #          - ./public/media:/srv/sylius/public/media:rw
           - public-media:/srv/sylius/public/media:rw
     mysql:
+        healthcheck:
+            # MySQL 8.4 can spend a minute initializing InnoDB on a cold volume.
+            test: '/usr/bin/mysql --execute "SHOW databases;"'
+            timeout: 5s
+            interval: 5s
+            retries: 20
+            start_period: 120s
         volumes:
             - mysql-data:/var/lib/mysql:rw
         ports:
