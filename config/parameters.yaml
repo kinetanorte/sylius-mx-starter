@@ -1,3 +1,14 @@
 parameters:
     locale: es_MX
     sylius_installer_currency: MXN
+
+# The inherited Sylius Behat suite assumes an en_US store (hardcoded locale
+# lookups, English installer output), so the test environments keep the
+# upstream locale. The Mexican defaults stay for dev and prod.
+when@test:
+    parameters:
+        locale: en_US
+
+when@test_cached:
+    parameters:
+        locale: en_US
