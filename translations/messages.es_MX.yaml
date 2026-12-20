@@ -1,0 +1,6 @@
+# Mexico-specific overrides on top of Sylius' Spain Spanish (es).
+# Only keys whose Spanish differs in Mexico belong here.
+sylius:
+    payum_gateway:
+        cash_on_delivery: 'Pago contra entrega'
+        offline: 'Pago manual (transferencia o depósito)'
