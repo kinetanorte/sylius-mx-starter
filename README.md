@@ -48,6 +48,8 @@ Useful targets: `make up`, `make down`, `make php-shell`, `make node-watch`, `ma
 
 `make init` loads the `mexican` fixture suite: es-MX, MXN, Mexico with all 32 states, a Mexico zone, and IVA. The upstream demo data is still available with `bin/console sylius:fixtures:load default`.
 
+Taxes are regular Sylius admin resources: manage rates and categories under Configuration → Taxes, the channel tax zone in the channel settings, and assign tax categories to products and shipping methods. The `mexican` suite seeds IVA at 16%. To sell without tax, set the rate amount to 0 or delete the rates - a 0% rate creates no tax lines. Zero-rated and exempt goods (tasa cero, exento) are modeled with their own tax categories and rates.
+
 ### Traditional
 
 ```bash
