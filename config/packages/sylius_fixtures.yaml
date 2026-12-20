@@ -137,6 +137,8 @@ sylius_fixtures:
                                 name: 'UPS'
                                 enabled: true
                                 zone: 'MEXICO'
+                                # IVA applies to shipping in Mexico.
+                                tax_category: 'other'
                                 channels:
                                     - 'MEXICAN_WEB'
                                 # Placeholder rate until the business provides real shipping rates.
@@ -150,6 +152,8 @@ sylius_fixtures:
                                 name: 'DHL Express'
                                 enabled: true
                                 zone: 'MEXICO'
+                                # IVA applies to shipping in Mexico.
+                                tax_category: 'other'
                                 channels:
                                     - 'MEXICAN_WEB'
                                 # Placeholder rate until the business provides real shipping rates.
@@ -163,6 +167,8 @@ sylius_fixtures:
                                 name: 'FedEx'
                                 enabled: true
                                 zone: 'MEXICO'
+                                # IVA applies to shipping in Mexico.
+                                tax_category: 'other'
                                 channels:
                                     - 'MEXICAN_WEB'
                                 # Placeholder rate until the business provides real shipping rates.
